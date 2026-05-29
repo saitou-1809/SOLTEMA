@@ -1,0 +1,27 @@
+<div class="philosophy-section" id="philosophy">
+  <div class="philosophy-title-wrap js-fade-item">
+    <span class="philosophy-title-en">{{ module.title_en }}</span>
+  </div>
+  
+  <div class="philosophy-content-container">
+    <div class="philosophy-photo-placeholder philosophy-slideshow-wrapper js-fade-item">
+      {% for slide in module.background_slides %}
+        <div class="philosophy-slide js-philosophy-slide {% if loop.first %}active{% endif %}" 
+             style="background-image: url('{{ slide.image.src }}');">
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="philosophy-text-block js-fade-item">
+      <p class="philosophy-title-ja">
+        <span>{{ module.title_ja }}</span>
+      </p>
+      <div class="philosophy-body-text">
+        {{ module.body_text }}
+      </div>
+      <p class="philosophy-author">
+        <span>{{ module.author }}</span>
+      </p>
+    </div>
+  </div>
+</div>

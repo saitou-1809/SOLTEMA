@@ -1,0 +1,49 @@
+[ {
+  "id" : "section_title",
+  "name" : "section_title",
+  "label" : "セクションタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Membership"
+}, {
+  "id" : "text_paragraph_1",
+  "name" : "text_paragraph_1",
+  "label" : "説明本文 1段目",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "住所非公開・会員制の特別な空間で、季節の移ろいを味わうひとときを。<br/>日本各地の生産者とともに創り上げる一期一会の一皿を、大切な方と心ゆくまでお愉しみください。<br/>みなさまにお会いできる日を、心より楽しみにお待ちしております。"
+}, {
+  "id" : "text_paragraph_2",
+  "name" : "text_paragraph_2",
+  "label" : "説明本文 2段目",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "入会をご希望の方や、ご不明な点がある方は、こちらのフォームよりお気軽にご連絡ください。担当者より折り返しご連絡させていただきます。"
+}, {
+  "id" : "button_text",
+  "name" : "button_text",
+  "label" : "ボタンテキスト",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "お問い合わせ"
+}, {
+  "id" : "button_url_text",
+  "name" : "button_url_text",
+  "label" : "ボタンのリンク先URL（例: /contact や https://〜）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "#"
+} ]

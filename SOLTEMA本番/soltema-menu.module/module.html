@@ -1,0 +1,34 @@
+<div class="menu-section js-fade-trigger" id="menu">
+  <div class="menu-title-wrap">
+    <span class="menu-title-text">{{ module.section_title }}</span>
+  </div>
+  
+  <div class="menu-content-container">
+    <div class="menu-text-block">
+      <div class="menu-item-group">
+        <h3 class="menu-category-title"><span>{{ module.food_title }}</span></h3>
+        <div class="menu-item-details">
+          <p class="menu-course-name">{{ module.food_course }}</p>
+          <div class="menu-description-text">{{ module.food_desc }}</div>
+        </div>
+      </div>
+      
+      <div class="menu-item-group">
+        <h3 class="menu-category-title"><span>{{ module.drink_title }}</span></h3>
+        <div class="menu-item-details">
+          <div class="menu-description-text">{{ module.drink_desc }}</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="menu-photo-placeholder menu-slideshow-wrapper">
+      {% for item in module.menu_slides %}
+        {% if item.image.src %}
+          <div class="menu-slide js-menu-slide {% if loop.first %}active{% endif %}" 
+               style="background-image: url('{{ item.image.src }}');">
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

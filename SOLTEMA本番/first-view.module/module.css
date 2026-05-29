@@ -1,0 +1,112 @@
+/* --- アニメーション前の状態：透明で少し下に落ちている --- */
+.fade-up-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  will-change: opacity, transform;
+}
+
+/* アニメーション後の状態：不透明で元の位置に戻る */
+.fade-up-element.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- モジュール全体のコンテナ（PCベース） --- */
+.first-view-container {
+  position: relative;
+  height: 680px; /* PCの高さ */
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 💡 無理やり上に詰める指定 */
+  margin-top: -15px !important; 
+  padding-top: 0 !important;
+}
+
+/* スライドショーの基盤 */
+.slideshow-wrapper {
+  position: absolute;
+  top: 0 !important;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* コンテンツレイヤー */
+.fv-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 130px; /* PCの余白 */
+  padding-bottom: 130px;
+  width: 100%;
+}
+
+/* ヘッダー分の高さ確保 */
+.fv-header-spacer {
+  width: 1440px;
+  height: 100px;
+  max-width: 100%;
+}
+
+/* 💡 ロゴのドロップシャドウFigma設定完全再現 */
+.fv-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+/* スライダーの位置・サイズ反映 */
+.custom-dynamic-logo {
+  max-width: var(--logo-width, 100px);
+  width: 100%;
+  transform: translate(var(--logo-x, 0px), var(--logo-y, 0px));
+  transition: transform 0.1s ease-out; 
+}
+
+/* ==========================================================
+   スマートフォン向けのレスポンシブ設定 (@media)
+   ========================================================== */
+@media screen and (max-width: 767px) {
+  .first-view-container {
+    height: 750px; /* Figmaスマホ版の縦幅に自動で切り替え */
+    align-self: stretch;
+    margin-top: -10px !important; /* スマホも少し上へ無理やり詰める */
+  }
+
+  .fv-content {
+    gap: 80px; 
+    padding-bottom: 80px;
+  }
+
+  .fv-header-spacer {
+    height: 80px; 
+  }
+
+  .custom-dynamic-logo {
+    transform: translate(0px, 0px);
+    max-width: calc(var(--logo-width, 100px) * 0.85); 
+  }
+}

@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap');
+
+/* ====================================================
+   PC版基本スタイル（ご提示いただいた1つ目のコードを完全再現）
+   ==================================================== */
+.soltema-footer-section {
+  position: relative; 
+  align-self: stretch;
+  padding-top: 100px;
+  padding-bottom: 50px;
+  padding-left: 20px;
+  padding-right: 20px;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 30px;
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 💡 背景スライドショー全体の基盤コンテナ */
+.footer-bg-slideshow-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* コンテンツより後ろに配置 */
+}
+
+/* 💡 個々の背景スライドの設定（FV・Philosophyと同一のフェード仕様） */
+.footer-bg-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.footer-bg-slide.active {
+  opacity: 1;
+}
+
+/* 文字の可読性を確保する半透明レイヤー */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2); /* 20%の薄い黒ベール */
+  z-index: 2; /* スライドより上、テキストより下 */
+}
+
+/* 💡 コンテンツがすべてスライドショーと重ね合わせレイヤーより前に来るよう指定 */
+.footer-logo-wrap,
+.footer-sns-wrap,
+.footer-nav-links,
+.footer-copyright-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+/* ロゴのサイズ再現 (幅46px×高100px) */
+.footer-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-logo-img {
+  width: 46px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* SNS（Instagramアイコンエリア） */
+.footer-sns-wrap {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+  display: inline-flex;
+}
+
+.footer-instagram-link {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-instagram-link:hover {
+  opacity: 0.6;
+}
+
+/* ナビゲーションリンク */
+.footer-nav-links {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  display: inline-flex;
+}
+
+.footer-nav-item {
+  color: #ffffff !important;
+  font-size: 12px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  word-wrap: break-word;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-nav-item:hover {
+  opacity: 0.7;
+}
+
+/* コピーライト */
+.footer-copyright-wrap {
+  display: block;
+}
+
+.footer-copyright-text {
+  color: #ffffff;
+  font-size: 12px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+
+/* ====================================================
+   📱 スマホ用レスポンシブ（ご提示いただいた2つ目のコードを100%再現）
+   ==================================================== */
+@media screen and (max-width: 767px) {
+  .soltema-footer-section {
+    height: 320px; /* スマホ版仕様：全体の高さを320pxに完全固定 */
+    padding-top: 80px; /* スマホ版仕様：上部余白を80pxに */
+    padding-bottom: 24px; /* スマホ版仕様：下部余白を24pxに */
+    padding-left: 20px;
+    padding-right: 20px;
+    gap: 24px; /* スマホ版仕様：要素間の隙間を24pxに凝縮 */
+  }
+
+  /* スマホ版仕様：ロゴを一回りコンパクトに変更 (幅40px×高87px) */
+  .footer-logo-img {
+    width: 40px;
+    height: 87px;
+  }
+}
+
+/* ====================================================
+   スクロール連動・フェードインアップアニメーション
+   ==================================================== */
+.soltema-footer-section {
+  will-change: opacity, transform;
+}
+
+.js-fade-trigger {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.js-fade-trigger.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}

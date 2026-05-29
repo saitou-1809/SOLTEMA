@@ -1,0 +1,30 @@
+[ {
+  "id" : "section_title",
+  "name" : "section_title",
+  "label" : "セクションタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Instagram"
+}, {
+  "id" : "description_text",
+  "name" : "description_text",
+  "label" : "説明本文",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "シェフ厳選の旬の食材や、お皿の上に込めた想いを発信しております。<br/>イベント情報の告知もお見逃しなく。"
+}, {
+  "id" : "embed_code",
+  "name" : "embed_code",
+  "label" : "EmbedSocialなどの埋め込みコード",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "<div style='width:100%; min-height:250px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; color:#999;'>ここにEmbedSocialのコードが反映されます</div>"
+} ]

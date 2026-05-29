@@ -1,0 +1,19 @@
+<div class="first-view-container fade-up-element" id="first-view"
+     style="--logo-width: {{ module.logo_width }}px; --logo-y: {{ module.logo_translate_y }}px; --logo-x: {{ module.logo_translate_x }}px;">
+  
+  <div class="slideshow-wrapper">
+    {% for slide in module.background_slides %}
+      <div class="slide js-slide {% if loop.first %}active{% endif %}" 
+           style="background-image: url('{{ slide.image.src }}');">
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="fv-content">
+    <div class="fv-header-spacer"></div>
+    {% if module.logo_image.src %}
+      <img class="fv-logo custom-dynamic-logo" src="{{ module.logo_image.src }}" alt="logo">
+    {% endif %}
+  </div>
+
+</div>

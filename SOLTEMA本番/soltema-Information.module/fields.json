@@ -1,0 +1,67 @@
+[ {
+  "id" : "section_title",
+  "name" : "section_title",
+  "label" : "セクションタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Information"
+}, {
+  "id" : "dinner_title",
+  "name" : "dinner_title",
+  "label" : "ディナー タイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Dinner"
+}, {
+  "id" : "dinner_time",
+  "name" : "dinner_time",
+  "label" : "ディナー 営業時間",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "18時一斉スタート（応相談）<br/>（20時L.O. 22時30分クローズ）"
+}, {
+  "id" : "lunch_title",
+  "name" : "lunch_title",
+  "label" : "ランチ タイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Lunch"
+}, {
+  "id" : "lunch_time",
+  "name" : "lunch_time",
+  "label" : "ランチ 営業時間",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "（要相談）"
+}, {
+  "id" : "shop_info",
+  "name" : "shop_info",
+  "label" : "店舗情報（住所・定休日）",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "住所：非公開（東京都新宿区四谷）<br/>定休日：不定休"
+}, {
+  "id" : "notes_text",
+  "name" : "notes_text",
+  "label" : "注意事項（注記）",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "※直前のキャンセル・変更についてはキャンセル料が発生いたします。<br/>当日：100％ / 前日：50％ / 2日前まで：無料<br/>※お一人様1コースのご注文をお願いしております。<br/>※アレルギー・苦手食材はご予約時に必ずお知らせください（当日のご申告では対応できない場合がございます）。<br/>また、対象食材が多岐にわたる場合は、ご予約を承れないことがございます。<br/>※全席禁煙です。<br/>※過度な香水の使用はご遠慮ください。<br/>※ドレスコードの規定はございませんがスマートカジュアルを推奨しております。"
+} ]

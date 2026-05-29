@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap');
+
+/* ====================================================
+   PC版基本スタイル（FigmaのStyledDivスタイルを再現）
+   ==================================================== */
+.info-section {
+  align-self: stretch;
+  padding-top: 150px;
+  padding-bottom: 150px;
+  padding-left: clamp(40px, 10.5vw, 300px);
+  padding-right:  clamp(40px, 10.5vw, 300px);
+  /* 高級感のあるグラデーション背景を完全再現 */
+  background: linear-gradient(180deg, #ffffff 0%, #F8F4ED 10%, #ECE8E1 20%, #E2DED7 50%, #ECE8E1 80%, #F8F4ED 90%, #ffffff 100%);
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 80px;
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.info-title-wrap {
+  align-self: stretch;
+  text-align: center;
+}
+
+.info-title-text {
+  color: #000000;
+  font-size: 40px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  letter-spacing: 6.40px;
+  word-wrap: break-word;
+}
+
+.info-content-container {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 64px;
+  display: flex;
+  width: 100%;
+}
+
+.info-time-group {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+
+.info-category-title {
+  align-self: stretch;
+  text-align: center;
+  margin: 0;
+}
+
+.info-category-title span {
+  color: #000000;
+  font-size: 24px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  line-height: 40.80px;
+  letter-spacing: 2.40px;
+  word-wrap: break-word;
+}
+
+.info-time-detail {
+  align-self: stretch;
+  text-align: center;
+  color: #000000;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  line-height: 27.20px;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+/* 中央の区切り線設定 */
+.info-divider-line {
+  width: 560px;
+  height: 0px;
+  outline: 1px #5C5555 solid;
+  outline-offset: -0.50px;
+}
+
+.info-shop-detail {
+  align-self: stretch;
+  text-align: center;
+  margin: 0;
+}
+
+.info-shop-detail span {
+  color: #000000;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+  line-height: 27.20px;
+  word-wrap: break-word;
+}
+
+.info-notes-detail {
+  align-self: stretch;
+  text-align: center;
+  margin: 0;
+}
+
+.info-notes-detail span {
+  color: #000000;
+  font-size: 14px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  line-height: 23.80px;
+  word-wrap: break-word;
+}
+
+/* ====================================================
+   スマホ用レスポンシブ対応（Figmaのスマホ版数値を完全反映）
+   ==================================================== */
+@media screen and (max-width: 768px) {
+  .info-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    padding-left: 20px;   /* 💡 左右を20pxのゆったり幅に調整 */
+    padding-right: 20px;
+    gap: 48px;            /* 全体の間隔を48pxに変更 */
+  }
+
+  .info-title-text {
+    font-size: 32px;      /* タイトルサイズを32pxに縮小 */
+    letter-spacing: 2.56px;
+  }
+
+  .info-content-container {
+    gap: 48px;
+  }
+
+  .info-category-title span {
+    letter-spacing: 1.92px;
+  }
+
+  /* 💡 区切り線の横幅をスマホ用に320pxへ変更 */
+  .info-divider-line {
+    width: 320px;
+    max-width: 100%;
+  }
+
+  .info-shop-detail {
+    height: auto;        /* 高さを固定せず自動伸縮に */
+  }
+
+  .info-shop-detail span {
+    line-height: 32px;
+  }
+
+  .info-notes-detail span {
+    line-height: 28px;   /* スマホで見やすいように行間を28pxに調整 */
+  }
+}
+
+/* ====================================================
+   スクロール連動・フェードインアップアニメーション
+   ==================================================== */
+.js-fade-trigger {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.js-fade-trigger.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}

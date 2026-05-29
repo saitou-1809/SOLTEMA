@@ -1,0 +1,50 @@
+<div class="custom-header-wrapper fade-up-element js-scroll-header">
+  <div class="styled-div">
+    {# 💡 単純に#first-viewへリンクするaタグでロゴを包みました #}
+    {% if module.logo_image.src %}
+      <a href="#first-view" style="display: inline-block; line-height: 0;">
+        <img class="styled-image" src="{{ module.logo_image.src }}" alt="{{ module.logo_image.alt }}" width="{{ module.logo_image.width }}" height="{{ module.logo_image.height }}">
+      </a>
+    {% endif %}
+
+    {# 📱スマホ専用：ハンバーガーボタン（3本線） #}
+    <button class="menu-trigger js-menu-trigger" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    {# ナビゲーションメニュー（PC版はそのまま横並び、スマホ版は全画面メニューに変形） #}
+    <div class="styled-frame3 js-nav-menu">
+      {# 📱スマホ専用：閉じるボタン（X印） #}
+      <button class="menu-close js-menu-close" aria-label="メニューを閉じる">
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu-inner">
+        {% for item in module.menu_items %}
+          {% set href = item.link.url.href %}
+          {% if item.link.url.type == "CONTENT" and item.link.value %}
+            {% set href = content_by_id(item.link.value).absolute_url %}
+          {% endif %}
+          
+          <div class="nav-item">
+            <a href="{{ href }}" class="styled-menu-span font-{{ item.font_family|replace(' ', '-') }}">
+              {{ item.text }}
+            </a>
+          </div>
+        {% endfor %}
+
+        {# 📱スマホ専用：下部のInstagramアイコン #}
+
+        <div class="sp-menu-social">
+          <a href="https://www.instagram.com/soltema.jp/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

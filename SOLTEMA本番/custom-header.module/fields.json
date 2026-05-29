@@ -1,0 +1,93 @@
+[ {
+  "id" : "logo_image",
+  "name" : "logo_image",
+  "label" : "ロゴ画像",
+  "inline_help_text" : "ヘッダーの左側に表示されるロゴ画像",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://placehold.co/80x80",
+    "alt" : "placeholder logo",
+    "width" : 80,
+    "height" : 80
+  }
+}, {
+  "id" : "menu_items",
+  "name" : "menu_items",
+  "label" : "メニュー項目",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "text",
+    "name" : "text",
+    "label" : "テキスト",
+    "required" : true,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "MENU ITEM"
+  }, {
+    "id" : "link",
+    "name" : "link",
+    "label" : "リンク先",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "type" : "EXTERNAL",
+        "href" : "#"
+      }
+    }
+  }, {
+    "id" : "font_family",
+    "name" : "font_family",
+    "label" : "フォント種別",
+    "required" : true,
+    "locked" : false,
+    "display" : "select",
+    "choices" : [ [ "Times New Roman", "Times New Roman" ], [ "Noto Serif JP", "Noto Serif JP" ] ],
+    "multiple" : false,
+    "reordering_enabled" : true,
+    "preset" : null,
+    "type" : "choice",
+    "display_width" : null,
+    "default" : "Times New Roman"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "text" : "PHILOSOPHY",
+    "font_family" : "Times New Roman"
+  }, {
+    "text" : "MENU",
+    "font_family" : "Times New Roman"
+  }, {
+    "text" : "INFORMATION",
+    "font_family" : "Noto Serif JP"
+  }, {
+    "text" : "INSTAGRAM",
+    "font_family" : "Times New Roman"
+  }, {
+    "text" : "MEMBERSHIP",
+    "font_family" : "Times New Roman"
+  } ]
+} ]

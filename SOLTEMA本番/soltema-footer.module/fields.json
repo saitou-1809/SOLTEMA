@@ -1,0 +1,110 @@
+[ {
+  "id" : "4b9441da-325d-c9a5-6b66-0af6cbefc694",
+  "name" : "footer_bg_slides",
+  "label" : "フッター背景スライド一覧",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : null
+  },
+  "children" : [ {
+    "id" : "footer_bg_image",
+    "name" : "image",
+    "label" : "フッター背景画像",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "https://placehold.co/1440px320",
+      "alt" : "フッター背景"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ ]
+}, {
+  "id" : "footer_logo",
+  "name" : "footer_logo",
+  "label" : "フッターロゴ画像",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://placehold.co/46x100",
+    "alt" : "SOLTEMA"
+  }
+}, {
+  "id" : "instagram_url",
+  "name" : "instagram_url",
+  "label" : "Instagram リンク先URL",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "https://www.instagram.com/"
+}, {
+  "id" : "link_philosophy",
+  "name" : "link_philosophy",
+  "label" : "PHILOSOPHY リンク先URL",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "#philosophy"
+}, {
+  "id" : "link_menu",
+  "name" : "link_menu",
+  "label" : "MENU リンク先URL",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "#menu"
+}, {
+  "id" : "link_information",
+  "name" : "link_information",
+  "label" : "INFORMATION リンク先URL",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "#information"
+}, {
+  "id" : "link_contact",
+  "name" : "link_contact",
+  "label" : "CONTACT リンク先URL",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "#contact"
+}, {
+  "id" : "copyright_text",
+  "name" : "copyright_text",
+  "label" : "コピーライト表記",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Copyright ©2026 SOLTEMA. All Rights Reserved."
+} ]

@@ -1,0 +1,40 @@
+<footer class="soltema-footer-section js-fade-trigger" id="footer">
+  <div class="footer-bg-slideshow-wrapper">
+    {% for item in module.footer_bg_slides %}
+      {% if item.image.src %}
+        <div class="footer-bg-slide js-footer-bg-slide {% if loop.first %}active{% endif %}" 
+             style="background-image: url('{{ item.image.src }}');">
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="footer-overlay"></div>
+
+  <div class="footer-logo-wrap">
+    {% if module.footer_logo.src %}
+      <img class="footer-logo-img" src="{{ module.footer_logo.src }}" alt="{{ module.footer_logo.alt }}">
+    {% endif %}
+  </div>
+
+  <div class="footer-sns-wrap">
+    <a href="{{ module.instagram_url }}" class="footer-instagram-link" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="footer-instagram-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+  </div>
+
+  <nav class="footer-nav-links" aria-label="フッターナビゲーション">
+    <a href="{{ module.link_philosophy }}" class="footer-nav-item">PHILOSOPHY</a>
+    <a href="{{ module.link_menu }}" class="footer-nav-item">MENU</a>
+    <a href="{{ module.link_information }}" class="footer-nav-item">INFORMATION</a>
+    <a href="{{ module.link_contact }}" class="footer-nav-item">CONTACT</a>
+  </nav>
+
+  <div class="footer-copyright-wrap">
+    <small class="footer-copyright-text">{{ module.copyright_text }}</small>
+  </div>
+</footer>

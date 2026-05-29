@@ -1,0 +1,73 @@
+[ {
+  "id" : "title_en",
+  "name" : "title_en",
+  "label" : "英語タイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Philosophy"
+}, {
+  "id" : "0d2814f6-4719-d107-41d7-fda2ec2a8653",
+  "name" : "background_slides",
+  "label" : "背景スライド一覧",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : null
+  },
+  "children" : [ {
+    "id" : "image",
+    "name" : "image",
+    "label" : "メイン画像",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : "SOLTEMA Philosophy Image"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ ]
+}, {
+  "id" : "fb2034a4-f179-38b0-32d4-8c2ec91ca29b",
+  "name" : "title_ja",
+  "label" : "日本語キャッチコピー",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "太陽・大地・海、<br>そして人を「つなぐ」場所。"
+}, {
+  "id" : "body_text",
+  "name" : "body_text",
+  "label" : "説明本文",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "SOLTEMA（ソルテマ）という名は、イタリア語のSOLE（太陽）・TERRA（大地）・MARE（海）に由来します。私たちの使命は、日本各地の情熱溢れる生産者と、本物を求めるお客様を「料理」でつなぐことです。<br/>産地に足を運び、その土地の空気に触れ、生産者の声に耳を傾ける。わが子のように育てられた食材の生命力を最大限に引き出し、体にすっとなじむ一皿へと昇華させます。<br/><br/>生産者の想いを一皿に乗せて。 SOLTEMAは、日本の素晴らしい食材を次世代へとつなぐ場所でありたいと考えています。"
+}, {
+  "id" : "author",
+  "name" : "author",
+  "label" : "代表者・署名",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "SOLTEMA代表  岩月淳平"
+} ]

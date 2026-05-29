@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap');
+
+/* ====================================================
+   PC版基本スタイル（1枚目のコードの数値を完全再現）
+   ==================================================== */
+.instagram-section {
+  align-self: stretch;
+  padding-top: 100px;
+  padding-bottom: 150px;
+  padding-left: clamp(40px, 10.5vw, 300px);
+  padding-right:  clamp(40px, 10.5vw, 300px);
+  background: white;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.instagram-title-wrap {
+  display: block;
+}
+
+.instagram-title-text {
+  color: black;
+  font-size: 40px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  letter-spacing: 6.40px;
+  word-wrap: break-word;
+}
+
+.instagram-desc-wrap {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 50px;
+  display: flex;
+}
+
+.instagram-desc-text {
+  align-self: stretch;
+  text-align: center;
+  color: black;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  line-height: 27.20px;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+/* 埋め込みエリアのPC版ベース */
+.instagram-embed-container {
+  align-self: stretch;
+  width: 100%;
+  max-width: 1140px; /* PC版想定のコンテンツ最大幅 */
+  margin: 0 auto;
+}
+
+
+/* ====================================================
+   📱 スマホ用レスポンシブ（2枚目のSPコードの数値を完全再現）
+   ==================================================== */
+@media screen and (max-width: 767px) {
+  .instagram-section {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    gap: 48px;
+  }
+
+  .instagram-title-text {
+    font-size: 32px;
+    letter-spacing: 2.56px;
+  }
+
+  .instagram-desc-wrap {
+    height: auto; /* 高さをFigma固定の96pxから可変にしつつ、gapを24pxへ最適化 */
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .instagram-desc-text {
+    text-align: left; /* スマホ版Figma指定の左寄せ */
+    line-height: 32px;
+    letter-spacing: 1px;
+  }
+
+  /* 埋め込みエリアのスマホ横幅フィット */
+  .instagram-embed-container {
+    width: 100%;
+  }
+}
+
+/* ====================================================
+   スクロール連動・フェードインアップアニメーション
+   ==================================================== */
+.instagram-section {
+  will-change: opacity, transform;
+}
+
+.js-fade-trigger {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.js-fade-trigger.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}

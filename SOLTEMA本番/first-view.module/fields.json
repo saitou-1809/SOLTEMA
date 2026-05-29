@@ -1,0 +1,100 @@
+[ {
+  "id" : "logo_image",
+  "name" : "logo_image",
+  "label" : "中央ロゴ画像",
+  "required" : false,
+  "locked" : false,
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "https://placehold.co/100x217",
+    "alt" : "logo",
+    "width" : 100,
+    "height" : 217
+  }
+}, {
+  "id" : "logo_width",
+  "name" : "logo_width",
+  "label" : "ロゴの横幅 (px)",
+  "required" : false,
+  "locked" : false,
+  "display" : "slider",
+  "min" : 50,
+  "max" : 500,
+  "step" : 5,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 100
+}, {
+  "id" : "logo_translate_y",
+  "name" : "logo_translate_y",
+  "label" : "ロゴの上下位置調整 (px)",
+  "inline_help_text" : "マイナスで上へ、プラスで下へ移動します",
+  "required" : false,
+  "locked" : false,
+  "display" : "slider",
+  "min" : -200,
+  "max" : 200,
+  "step" : 5,
+  "type" : "number",
+  "display_width" : null,
+  "default" : -45
+}, {
+  "id" : "logo_translate_x",
+  "name" : "logo_translate_x",
+  "label" : "ロゴの左右位置調整 (px)",
+  "inline_help_text" : "マイナスで左へ、プラスで右へ移動します",
+  "required" : false,
+  "locked" : false,
+  "display" : "slider",
+  "min" : -200,
+  "max" : 200,
+  "step" : 5,
+  "type" : "number",
+  "display_width" : null,
+  "default" : 0
+}, {
+  "id" : "background_slides",
+  "name" : "background_slides",
+  "label" : "背景スライド画像",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 2
+  },
+  "children" : [ {
+    "id" : "image",
+    "name" : "image",
+    "label" : "画像",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "https://placehold.co/1440x680"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "image" : {
+      "src" : "https://placehold.co/1440x680"
+    }
+  }, {
+    "image" : {
+      "src" : "https://placehold.co/1440x680"
+    }
+  } ]
+} ]

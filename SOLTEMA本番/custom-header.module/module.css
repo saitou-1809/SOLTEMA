@@ -1,0 +1,226 @@
+/* 💡 ページ全体のスクロールの動きを滑らか（スムース）にする設定 */
+html {
+  scroll-behavior: smooth;
+}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap');
+
+/* ====================================================
+   PC・スマホ共通：追従およびスクロールアニメーション基盤
+   ==================================================== */
+.custom-header-wrapper {
+  position: fixed; /* 💡 PC・スマホともに画面上部に固定追従 */
+  top: 0 !important;   
+  left: 0 !important;  
+  width: 100% !important;
+  z-index: 99999;
+  background: transparent;
+  margin: 0 !important; 
+  box-sizing: border-box;
+  transition: opacity 0.4s ease, transform 0.4s ease; /* 💡 スクロール時の滑らかな出入りのためのアニメーション */
+}
+
+/* 💡 【PC・スマホ共通】スクロール中の非表示スタイル */
+.custom-header-wrapper.is-scrolling {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none; /* スクロール中はクリック不可にする */
+}
+
+/* ====================================================
+   PC版基本スタイル（横並びを完全にキープ）
+   ==================================================== */
+.styled-div {
+  max-width: 1180px;
+  width: 100%;
+  height: 100px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  margin: 0 auto;
+}
+
+.styled-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.styled-frame3 {
+  display: block;
+}
+
+/* PC版のメニュー文字を確実に横並びにする指定 */
+.nav-menu-inner {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 32px;
+  display: flex;
+}
+
+.nav-item {
+  display: block;
+}
+
+.styled-menu-span {
+  color: black; 
+  font-size: 16px;
+  font-weight: 700;
+  word-wrap: break-word;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.styled-menu-span:hover {
+  opacity: 0.7;
+}
+
+.font-Times-New-Roman { font-family: 'Times New Roman', Times, serif; }
+.font-Noto-Serif-JP { font-family: 'Noto Serif JP', serif; }
+
+/* 初回フェードイン用 */
+.fade-up-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s ease-out 0.3s, transform 1.2s ease-out 0.3s;
+  will-change: opacity, transform;
+}
+.fade-up-element.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 💻 PC版ではスマホ用のUI要素を非表示 */
+.menu-trigger, .menu-close, .sp-menu-social {
+  display: none !important;
+}
+
+
+/* ====================================================
+   📱 スマートフォン向けのレスポンシブ設定 (@media)
+   ==================================================== */
+@media screen and (max-width: 767px) {
+  /* Figmaスマホサイズ（390x60）に適合 */
+  .styled-div {
+    height: 60px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .styled-image {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* スマホ用：ハンバーガーボタン（3本線） */
+  .menu-trigger {
+    display: block !important;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 30px;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .menu-trigger span {
+    position: absolute;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background-color: #000000;
+  }
+  .menu-trigger span:nth-child(1) { top: 10px; }
+  .menu-trigger span:nth-child(2) { top: 20px; }
+  .menu-trigger span:nth-child(3) { top: 30px; }
+
+  /* スマホ用メニュー：全画面型オーバーレイ（白すりガラス背景） */
+  .styled-frame3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100000;
+    padding: 0;
+    margin: 0;
+    
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  /* メニュー展開時の制御 */
+  .styled-frame3.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* X（閉じるボタン） */
+  .menu-close {
+    display: block !important;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-close span {
+    position: absolute;
+    top: 21px;
+    left: 2px;
+    width: 40px;
+    height: 1px;
+    background-color: #000000;
+  }
+  .menu-close span:nth-child(1) { transform: rotate(45deg); }
+  .menu-close span:nth-child(2) { transform: rotate(-45deg); }
+
+  /* スマホメニュー内をきれいな「中央縦並び構造」に上書き */
+  .nav-menu-inner {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100% !important;
+    gap: 40px !important;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: center;
+  }
+
+  .styled-menu-span {
+    font-size: 20px;
+    letter-spacing: 2px;
+    display: inline-block;
+    padding: 10px 0;
+    color: #000000 !important;
+  }
+
+  /* 下部のInstagramアイコン */
+  .sp-menu-social {
+    display: block !important;
+    margin-top: 20px;
+    color: #000000;
+    text-align: center;
+  }
+  .sp-menu-social a {
+    color: inherit;
+    display: inline-block;
+  }
+}

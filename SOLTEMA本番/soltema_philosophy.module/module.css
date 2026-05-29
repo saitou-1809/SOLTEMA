@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap');
+
+.br-sp { display: none; }
+
+/* ====================================================
+   💻 PC版基本スタイル（Figma元の「左画像・右テキスト」を厳守）
+   ==================================================== */
+.philosophy-section {
+  align-self: stretch;
+  padding-top: 150px;
+  padding-bottom: 100px;
+  background: #ffffff;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start; /* 💡 配置のベースを「左寄せ」に固定（画像が左） */
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 48px;
+
+  /* 💡 【仕掛け1：右余白】
+     画面が1440px未満になると、150pxから画面連動でじわじわ狭まり始めます。
+     どれだけ縮んでも最低「40px」は死守して止まります。 */
+  padding-right: clamp(40px, 10.5vw, 150px); 
+}
+
+/* タイトルの箱：英語タイトルは文章の上にピタッと揃えるため、右寄せに設定 */
+.philosophy-title-wrap {
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-end; /* 💡 常に右端（テキストブロックの上）に寄せる */
+  width: 100%;
+}
+
+.philosophy-title-en {
+  color: #000000;
+  font-size: 40px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  letter-spacing: 6.40px;
+  word-wrap: break-word;
+  text-align: right; /* 文字自体も右揃え */
+}
+
+/* メインエリア：画像（左）➔ テキスト（右）の並び */
+.philosophy-content-container {
+  align-self: stretch;
+  justify-content: flex-start; /* 💡 画像（左）から順番に並べる */
+  align-items: flex-start;
+  gap: 64px;
+  display: inline-flex;
+  width: 100%;
+}
+
+/* 💡 【仕掛け3：画像の縮み方】
+   Philosophy元の通り「左側」に配置されたまんま！
+   縦の高さ（400px）は絶対に変わりません！
+   右余白が40pxになり、テキストも370pxまで縮みきった「最終限界」の後、
+   この写真の横幅（width）だけが左端に張り付いたまま削られるように縮みます。 */
+.philosophy-photo-placeholder {
+  position: relative;
+  width: 600px;
+  max-width: 600px;
+  height: 400px; /* 💡 縦は400pxで完全固定（アスペクト比固定を解除） */
+  flex-shrink: 1; /* 横幅だけが最後に縮むのを許可 */
+  box-sizing: border-box;
+  background-color: #f0f0f0;
+  overflow: hidden;
+  margin-right: auto; /* 画像を左側に吸い付け */
+}
+
+.philosophy-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover; /* 💡 横幅が縮んでも画像が変形して潰れないマスク設定 */
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.philosophy-slide.active {
+  opacity: 1;
+}
+
+/* 💡 【仕掛け2：テキストの縮み方】
+   基本は柔軟に自動改行しながら縮みますが、370pxよりは絶対に小さくなりません。
+   右余白が40pxまで縮みきるまでは、widthの計算によってこのテキストの幅も維持されます。 */
+.philosophy-text-block {
+  flex-shrink: 0; 
+  width: calc(100% - 664px); /* 写真(600px)と隙間(64px)を引いた残りの幅いっぱい */
+  min-width: 370px; /* 最低でも370pxを死守 */
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+  display: inline-flex;
+}
+
+.philosophy-title-ja { align-self: stretch; margin: 0; }
+.philosophy-title-ja span {
+  color: #000000;
+  font-size: 24px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  line-height: 40.80px;
+  letter-spacing: 2.88px;
+  word-wrap: break-word;
+}
+
+.philosophy-body-text {
+  align-self: stretch;
+  color: #000000;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  line-height: 27.20px;
+  letter-spacing: 1px;
+  word-wrap: break-word;
+}
+
+.philosophy-author { align-self: stretch; margin: 0; }
+.philosophy-author span {
+  color: #000000;
+  font-size: 16px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  line-height: 27.20px;
+  letter-spacing: 1px;
+  word-wrap: break-word;
+}
+
+/* ====================================================
+   💻 1. 大画面上書き設定 (1440px 以上)
+   ==================================================== */
+@media screen and (min-width: 1440px) {
+  .philosophy-section {
+    padding-right: 0px; 
+    align-items: center; /* 1140pxのコンテンツを中央寄せ */
+  }
+
+  .philosophy-title-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end; /* 1140pxの枠の【右端】にピタッと寄せる */
+  }
+
+  .philosophy-title-en {
+    text-align: right;
+  }
+
+  .philosophy-content-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%;
+    justify-content: flex-start; /* 画像（左）➔ テキスト（右）の標準の並び */
+  }
+}
+
+/* ====================================================
+   📱 スマホ用レスポンシブ対応 (768px 以下)
+   ==================================================== */
+@media screen and (max-width: 768px) {
+  .br-sp { display: inline; }
+
+  .philosophy-section {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    padding-left: 0px;  
+    padding-right: 0px; 
+    align-items: center; 
+    gap: 48px;
+  }
+
+  .philosophy-title-wrap {
+    text-align: left;
+    padding-left: 20px;  
+    padding-right: 20px; 
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: flex-start; /* スマホでは左寄せ */
+  }
+
+  .philosophy-title-en {
+    font-size: 32px;
+    letter-spacing: 2.56px;
+    text-align: left;
+  }
+
+  .philosophy-content-container {
+    flex-direction: column; 
+    align-items: center;
+    gap: 48px;
+  }
+
+  .philosophy-photo-placeholder {
+    width: 100%;          
+    max-width: 100%;
+    min-width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 260; 
+    padding: 0px;          
+  }
+
+  .philosophy-text-block {
+    width: 100%;
+    min-width: 100%;
+    padding-left: 20px;  
+    padding-right: 20px; 
+    box-sizing: border-box;
+    gap: 24px;
+  }
+
+  .philosophy-title-ja span {
+    font-size: 24px;
+    line-height: 31.20px;
+    letter-spacing: 2.40px;
+  }
+
+  .philosophy-body-text,
+  .philosophy-author span {
+    font-size: 16px;
+    line-height: 32px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ====================================================
+   ✨ スクロール連動：表示された部分から出てくる設定
+   ==================================================== */
+.js-fade-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), 
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js-fade-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}

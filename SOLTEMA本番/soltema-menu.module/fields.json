@@ -1,0 +1,92 @@
+[ {
+  "id" : "section_title",
+  "name" : "section_title",
+  "label" : "セクションタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Menu"
+}, {
+  "id" : "c63d760b-ca4d-4364-0e5d-064877ce682e",
+  "name" : "menu_slides",
+  "label" : "メニュースライド一覧",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : null
+  },
+  "children" : [ {
+    "id" : "menu_image",
+    "name" : "image",
+    "label" : "メニュー画像",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "src" : "",
+      "alt" : "SOLTEMA Menu Image"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ ]
+}, {
+  "id" : "food_title",
+  "name" : "food_title",
+  "label" : "フードタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Food"
+}, {
+  "id" : "food_course",
+  "name" : "food_course",
+  "label" : "コース名・料金",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "Menú SOLTEMA（ソルテマコース）<br/>¥24,200（税込・サービス料10％込）"
+}, {
+  "id" : "food_desc",
+  "name" : "food_desc",
+  "label" : "フード説明文",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "日本各地の生産者を店主自らが訪問し、直接仕入れたこだわりの食材。その素材本来の美味しさを余すことなくご堪能いただける、12品前後のフルコースです。季節ごとに移ろいゆく、旬の味をお愉しみください。"
+}, {
+  "id" : "drink_title",
+  "name" : "drink_title",
+  "label" : "ドリンクタイトル",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Drink"
+}, {
+  "id" : "drink_desc",
+  "name" : "drink_desc",
+  "label" : "ドリンク説明文",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "日本ワインを中心に、ノンアルコールドリンクも国産のものをご用意しております。店主自らが生産者に会い産地を訪ねて選定したドリンクを、その想いとともにご提供いたします。"
+} ]
